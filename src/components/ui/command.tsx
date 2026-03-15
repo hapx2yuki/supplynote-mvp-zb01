@@ -30,8 +30,8 @@ function Command({
 }
 
 function CommandDialog({
-  title = "Command Palette",
-  description = "Search for a command to run...",
+  title = "コマンドメニュー",
+  description = "実行する操作を検索します。",
   children,
   className,
   showCloseButton = true,
