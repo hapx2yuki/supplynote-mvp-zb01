@@ -9,9 +9,9 @@ import {
   FileSpreadsheetIcon,
   InboxIcon,
   LayoutDashboardIcon,
+  PackageIcon,
   Settings2Icon,
   ShoppingCartIcon,
-  SparklesIcon,
 } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -80,19 +80,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <SidebarProvider defaultOpen>
-      <Sidebar collapsible="icon" variant="inset">
-        <SidebarHeader className="border-b border-sidebar-border px-2 py-3">
-          <div className="flex items-center gap-3 px-2">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground">
-              <SparklesIcon aria-hidden="true" className="size-5" />
+      <Sidebar collapsible="icon" variant="sidebar">
+        <SidebarHeader className="border-b border-sidebar-border px-3 py-4">
+          <div className="flex items-center gap-3 px-1">
+            <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+              <PackageIcon aria-hidden="true" className="size-5" />
             </div>
-            <span className="truncate text-sm font-semibold">{appName}</span>
+            <span className="truncate text-sm font-semibold text-sidebar-foreground">
+              {appName}
+            </span>
           </div>
         </SidebarHeader>
-        <SidebarContent className="py-3">
+        <SidebarContent className="py-2">
           {navigationGroups.map((group) => (
             <SidebarGroup key={group.label}>
-              <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
+              <SidebarGroupLabel className="text-xs font-medium text-muted-foreground">
+                {group.label}
+              </SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {group.items.map((item) => {
@@ -104,6 +108,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                           asChild
                           isActive={isCurrentPath(pathname, item.href)}
                           tooltip={item.label}
+                          className="transition-colors"
                         >
                           <Link href={item.href}>
                             <Icon aria-hidden="true" />
@@ -118,20 +123,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </SidebarGroup>
           ))}
         </SidebarContent>
-        <SidebarFooter className="border-t border-sidebar-border px-2 py-3">
+        <SidebarFooter className="border-t border-sidebar-border px-3 py-3">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
                 variant="ghost"
-                className="h-auto justify-start gap-3 rounded-xl px-2 py-2 text-left"
+                size="default"
+                className="h-auto w-full justify-start gap-3 px-2 py-2 text-left transition-colors"
               >
-                <Avatar className="size-9">
-                  <AvatarFallback>田中</AvatarFallback>
+                <Avatar className="size-8">
+                  <AvatarFallback className="bg-primary/10 text-primary text-xs font-medium">
+                    田中
+                  </AvatarFallback>
                 </Avatar>
                 <span className="truncate text-sm font-medium">田中 美咲</span>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="z-dropdown w-56">
+            <DropdownMenuContent align="end" className="w-56">
               <DropdownMenuLabel>ユーザーメニュー</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
@@ -146,12 +154,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </DropdownMenu>
         </SidebarFooter>
       </Sidebar>
-      <SidebarInset className="main-transition min-h-svh">
-        <div className="glass-panel sticky top-0 z-banner border-b border-border">
-          <div className="mx-auto flex h-12 max-w-[1600px] items-center gap-3 px-4 md:px-6">
-            <SidebarTrigger variant="outline" size="icon-sm" />
-            <div className="flex flex-1 items-center justify-between gap-3 text-sm">
-              <p className="text-muted-foreground">デモ版です。表示している情報はサンプルデータです。</p>
+      <SidebarInset className="min-h-svh flex-1 min-w-0">
+        <div className="sticky top-0 z-10 border-b border-border bg-background/95 backdrop-blur-sm supports-[backdrop-filter]:bg-background/80">
+          <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-4 px-4 md:px-6">
+            <SidebarTrigger variant="ghost" size="icon" />
+            <div className="flex flex-1 items-center justify-between gap-4 text-sm">
+              <p className="text-muted-foreground">
+                デモ版です。表示している情報はサンプルデータです。
+              </p>
               <div className="hidden items-center gap-2 text-muted-foreground md:flex">
                 <BellRingIcon aria-hidden="true" className="size-4" />
                 <span>通知先: procurement@supplynote.example</span>
@@ -159,8 +169,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
         </div>
-        <main className="pattern-grid flex-1 px-4 py-5 md:px-6 md:py-6">
-          <div className="mx-auto flex min-h-full max-w-[1600px] flex-col">{children}</div>
+        <main className="flex-1 px-4 py-6 md:px-6 md:py-8">
+          <div className="mx-auto flex min-h-full max-w-[1400px] flex-col">
+            {children}
+          </div>
         </main>
       </SidebarInset>
     </SidebarProvider>

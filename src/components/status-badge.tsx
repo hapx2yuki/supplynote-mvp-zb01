@@ -7,7 +7,11 @@ const secondaryStatuses = new Set(["要確認", "未照合", "承認待ち", "�
 
 export function StatusBadge({ value }: { value: string }) {
   if (successStatuses.has(value)) {
-    return <Badge className="badge-success">{value}</Badge>;
+    return (
+      <Badge variant="default" className="bg-emerald-100 text-emerald-800 border-emerald-200">
+        {value}
+      </Badge>
+    );
   }
 
   if (destructiveStatuses.has(value)) {
@@ -22,5 +26,5 @@ export function StatusBadge({ value }: { value: string }) {
     return <Badge variant="secondary">{value}</Badge>;
   }
 
-  return <Badge>{value}</Badge>;
+  return <Badge variant="default">{value}</Badge>;
 }

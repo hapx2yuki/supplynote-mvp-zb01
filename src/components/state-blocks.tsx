@@ -1,10 +1,11 @@
 "use client";
 
+import type { LucideIcon } from "lucide-react";
 import { AlertCircleIcon, InboxIcon, RefreshCcwIcon } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -15,33 +16,39 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+/* ---------- G4-43 Empty State: icon + heading + description + CTA ---------- */
 export function EmptyState({
+  icon: Icon = InboxIcon,
   title,
   description,
   actionLabel,
   onAction,
 }: {
+  icon?: LucideIcon;
   title: string;
   description: string;
   actionLabel: string;
   onAction: () => void;
 }) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center rounded-[1.5rem] border border-dashed border-border bg-background/90 px-6 py-16 text-center">
-      <div className="mb-4 flex size-20 items-center justify-center rounded-full bg-secondary/60 text-secondary-foreground">
-        <InboxIcon aria-hidden="true" className="size-9" />
+    <div className="flex flex-col items-center justify-center py-16 text-center">
+      <div className="mb-4 rounded-full bg-muted p-4">
+        <Icon aria-hidden="true" className="h-8 w-8 text-muted-foreground" />
       </div>
       <h3 className="text-lg font-semibold">{title}</h3>
-      <p className="mt-2 max-w-md text-sm text-muted-foreground">{description}</p>
-      <Button className="mt-5 active:scale-[0.98]" onClick={onAction}>
+      <p className="mt-1 max-w-sm text-sm text-muted-foreground">
+        {description}
+      </p>
+      <Button variant="default" size="default" className="mt-4" onClick={onAction}>
         {actionLabel}
       </Button>
     </div>
   );
 }
 
+/* ---------- G4-42 Error State: Alert(destructive) + retry ---------- */
 export function ErrorState({
-  title = "読み込みに失敗しました",
+  title = "データの取得に失敗しました",
   description,
   onRetry,
 }: {
@@ -50,33 +57,49 @@ export function ErrorState({
   onRetry: () => void;
 }) {
   return (
-    <div className="flex flex-1 items-start">
-      <Alert variant="destructive" className="rounded-2xl">
-        <AlertCircleIcon aria-hidden="true" className="size-4" />
-        <AlertTitle>{title}</AlertTitle>
-        <AlertDescription className="mt-2 flex flex-col gap-4">
-          <span>{description}</span>
-          <div>
-            <Button variant="outline" className="active:scale-[0.98]" onClick={onRetry}>
-              <RefreshCcwIcon aria-hidden="true" className="size-4" />
-              再読み込み
-            </Button>
-          </div>
-        </AlertDescription>
-      </Alert>
-    </div>
+    <Alert variant="destructive" className="mb-4">
+      <AlertCircleIcon className="h-4 w-4" />
+      <AlertTitle>{title}</AlertTitle>
+      <AlertDescription>
+        {description}
+      </AlertDescription>
+      <Button variant="outline" size="sm" onClick={onRetry} className="mt-2">
+        <RefreshCcwIcon aria-hidden="true" className="h-4 w-4 mr-2" />
+        再試行
+      </Button>
+    </Alert>
   );
 }
 
+/* ---------- G4-41 Skeleton: content structure mimic ---------- */
+
+/* KPI Card Skeleton — mimics hero KPI layout */
+export function LoadingHeroCard() {
+  return (
+    <Card>
+      <CardHeader className="pb-2">
+        <Skeleton className="h-4 w-32" />
+      </CardHeader>
+      <CardContent className="space-y-2">
+        <Skeleton className="h-10 w-48" />
+        <Skeleton className="h-3 w-24" />
+      </CardContent>
+    </Card>
+  );
+}
+
+/* KPI Summary Cards Skeleton — mimics 4-card grid */
 export function LoadingSummaryCards() {
   return (
-    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {Array.from({ length: 4 }).map((_, index) => (
-        <Card key={index} className="card-hover rounded-[1.25rem]">
-          <CardContent className="space-y-4 p-5">
-            <Skeleton className="h-4 w-24 rounded-full" />
-            <Skeleton className="h-10 w-32 rounded-full" />
-            <Skeleton className="h-3 w-full rounded-full" />
+        <Card key={index}>
+          <CardHeader className="pb-2">
+            <Skeleton className="h-4 w-20" />
+          </CardHeader>
+          <CardContent>
+            <Skeleton className="h-8 w-24" />
+            <Skeleton className="h-3 w-16 mt-1" />
           </CardContent>
         </Card>
       ))}
@@ -84,6 +107,22 @@ export function LoadingSummaryCards() {
   );
 }
 
+/* Chart Skeleton — mimics chart area */
+export function LoadingChart() {
+  return (
+    <Card>
+      <CardHeader className="pb-2">
+        <Skeleton className="h-5 w-40" />
+        <Skeleton className="h-3 w-56 mt-1" />
+      </CardHeader>
+      <CardContent>
+        <Skeleton className="h-64 w-full" />
+      </CardContent>
+    </Card>
+  );
+}
+
+/* Table Skeleton — mimics table structure with column-width variance */
 export function LoadingTable({
   columns,
   rows = 5,
@@ -92,12 +131,14 @@ export function LoadingTable({
   rows?: number;
 }) {
   return (
-    <div className="overflow-x-auto rounded-[1.5rem] border bg-background/95">
+    <div className="overflow-x-auto rounded-lg border">
       <Table>
         <TableHeader>
-          <TableRow>
+          <TableRow className="bg-muted/50">
             {columns.map((column) => (
-              <TableHead key={column}>{column}</TableHead>
+              <TableHead key={column} className="px-4 py-3">
+                {column}
+              </TableHead>
             ))}
           </TableRow>
         </TableHeader>
@@ -105,8 +146,16 @@ export function LoadingTable({
           {Array.from({ length: rows }).map((_, rowIndex) => (
             <TableRow key={rowIndex}>
               {columns.map((column, columnIndex) => (
-                <TableCell key={`${column}-${columnIndex}`}>
-                  <Skeleton className="h-4 w-full max-w-[10rem] rounded-full" />
+                <TableCell key={`${column}-${columnIndex}`} className="px-4 py-3">
+                  <Skeleton
+                    className={`h-4 ${
+                      columnIndex === 0
+                        ? "w-32"
+                        : columnIndex === columns.length - 1
+                          ? "w-16 rounded-full"
+                          : "w-20"
+                    }`}
+                  />
                 </TableCell>
               ))}
             </TableRow>
@@ -114,5 +163,29 @@ export function LoadingTable({
         </TableBody>
       </Table>
     </div>
+  );
+}
+
+/* Activity Feed Skeleton */
+export function LoadingActivityFeed() {
+  return (
+    <Card>
+      <CardHeader className="pb-2">
+        <Skeleton className="h-5 w-32" />
+        <Skeleton className="h-3 w-40 mt-1" />
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {Array.from({ length: 5 }).map((_, index) => (
+          <div key={index} className="flex items-start gap-3">
+            <Skeleton className="h-8 w-8 rounded-full shrink-0" />
+            <div className="flex-1 space-y-1">
+              <Skeleton className="h-4 w-24" />
+              <Skeleton className="h-3 w-48" />
+            </div>
+            <Skeleton className="h-3 w-20" />
+          </div>
+        ))}
+      </CardContent>
+    </Card>
   );
 }

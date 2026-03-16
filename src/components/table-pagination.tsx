@@ -32,7 +32,7 @@ export function TablePagination({
   });
 
   return (
-    <div className="flex flex-col gap-3 pt-4 md:flex-row md:items-center md:justify-between">
+    <div className="flex flex-col gap-4 pt-4 md:flex-row md:items-center md:justify-between">
       <p className="text-sm text-muted-foreground">
         全{total}件中 {start}-{end}件を表示
       </p>
@@ -41,6 +41,7 @@ export function TablePagination({
           <PaginationItem>
             <PaginationPrevious
               href="#"
+              className="transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
               onClick={(event) => {
                 event.preventDefault();
                 if (page > 1) {
@@ -54,6 +55,7 @@ export function TablePagination({
               <PaginationLink
                 href="#"
                 isActive={pageNumber === page}
+                className="transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
                 onClick={(event) => {
                   event.preventDefault();
                   onPageChange(pageNumber);
@@ -66,6 +68,7 @@ export function TablePagination({
           <PaginationItem>
             <PaginationNext
               href="#"
+              className="transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
               onClick={(event) => {
                 event.preventDefault();
                 if (page < totalPages) {
